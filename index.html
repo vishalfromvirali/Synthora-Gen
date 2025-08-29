@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Synthora Gen 🎨</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fdfdfd;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    nav {
+      width: 100%;
+      padding: 15px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav h2 {
+      font-weight: 800;
+      color: #e52e71;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #e52e71;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 40vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #e52e71, #ff8a00);
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      animation: fadeIn 2s ease;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+    }
+
+    /* Generator Section */
+    .generator {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .generator h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #222;
+    }
+
+    form {
+      margin: 20px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      display: inline-flex;
+      gap: 10px;
+    }
+
+    input[type="text"] {
+      width: 300px;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input[type="text"]:focus {
+      border-color: #e52e71;
+    }
+
+    button {
+      padding: 12px 25px;
+      background: linear-gradient(90deg, #e52e71, #ff8a00);
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(229, 46, 113, 0.4);
+    }
+
+    /* Generated Image */
+    .result {
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .result img {
+      max-width: 512px;
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      animation: fadeIn 2s ease;
+    }
+
+    .download-btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      background: #333;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .download-btn:hover {
+      background: #e52e71;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <h2>Synthora Gen 🎨</h2>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Turn Your Imagination into Art</h1>
+    <p>Generate AI-powered artworks instantly by typing your creative prompt. Download and share your masterpiece!</p>
+  </section>
+
+  <!-- Generator Section -->
+  <section class="generator">
+    <h2>✨ Try the AI Art Generator</h2>
+    <form method="POST">
+      <input type="text" name="prompt" placeholder="Enter your art prompt..." required />
+      <button type="submit">Generate</button>
+    </form>
+
+    {% if image_file %}
+    <div class="result">
+      <h3>Result for: "{{prompt}}"</h3>
+      <img src="{{ url_for('send_image', filename=image_file) }}" alt="Generated Image">
+      <br>
+      <a class="download-btn" href="{{ url_for('send_image', filename=image_file) }}" download>⬇ Download Image</a>
+    </div>
+    {% endif %}
+  </section>
+
+</body>
+</html>
